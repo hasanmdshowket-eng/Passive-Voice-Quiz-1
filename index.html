@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Passive Voice: B1-B2 Mastery Quiz</title>
+    
+    <!-- Google Fonts: Lora (Serif) and Lato (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. Base Styling */
+        :root {
+            --font-serif: 'Lora', 'Times New Roman', Times, serif;
+            --font-sans: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+            --col-dark-blue: #003366; /* Academic blue */
+            --col-text-main: #34495e; /* Dark slate */
+            --col-text-light: #555;
+            --col-bg-main: #f8f9fa; /* Light grey background */
+            --col-bg-card: #ffffff;
+            --col-border: #dde3e0;
+            --col-correct-light: #e6f7f0;
+            --col-correct-dark: #008000;
+            --col-incorrect-light: #f7e6e6;
+            --col-incorrect-dark: #d9534f;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: var(--font-serif);
+            background-color: var(--col-bg-main);
+            color: var(--col-text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 2. Quiz Container */
+        .quiz-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--col-bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--col-border);
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            padding: 30px 40px;
+            border-bottom: 2px solid var(--col-border);
+            text-align: center;
+        }
+
+        .quiz-header h1 {
+            font-size: 2.5rem;
+            color: var(--col-dark-blue);
+            margin: 0 0 10px 0;
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        .quiz-progress {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--col-text-light);
+            font-weight: 700;
+        }
+
+        .quiz-body {
+            padding: 40px;
+        }
+
+        /* 3. Question Card */
+        #question-card {
+            margin-bottom: 30px;
+        }
+
+        #question-category {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--col-dark-blue);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        #question-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin: 0 0 25px 0;
+            font-weight: 500;
+        }
+
+        /* 4. Answer Options */
+        #answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            padding: 18px 20px;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            text-align: left;
+            background: var(--col-bg-card);
+            border: 2px solid var(--col-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--col-text-main);
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            background: #fdfdfd;
+            border-color: var(--col-dark-blue);
+        }
+
+        .answer-btn.selected {
+            border-color: var(--col-dark-blue);
+            background: #e6f0f7;
+            font-weight: 700;
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Correct/Incorrect States */
+        .answer-btn.correct {
+            background: var(--col-correct-light);
+            border-color: var(--col-correct-dark);
+            color: #004d00;
+            font-weight: 700;
+        }
+
+        .answer-btn.incorrect {
+            background: var(--col-incorrect-light);
+            border-color: var(--col-incorrect-dark);
+            color: #a94442;
+            font-weight: 700;
+        }
+
+        /* 5. Feedback Area */
+        #feedback-area {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        #feedback-area.correct {
+            background: var(--col-correct-light);
+            border: 1px solid var(--col-correct-dark);
+            color: #004d00;
+        }
+
+        #feedback-area.incorrect {
+            background: var(--col-incorrect-light);
+            border: 1px solid var(--col-incorrect-dark);
+            color: #a94442;
+        }
+
+        #feedback-title {
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+
+        #feedback-rationale {
+            margin: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 6. Navigation Buttons */
+        .quiz-footer {
+            padding: 30px 40px;
+            background-color: #fcfcfc;
+            border-top: 1px solid var(--col-border);
+            text-align: right;
+        }
+
+        .nav-btn {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #check-btn {
+            background: var(--col-dark-blue);
+            color: white;
+        }
+
+        #check-btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        #next-btn {
+            background: var(--col-correct-dark);
+            color: white;
+        }
+
+        /* 7. Score Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--col-bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .modal-content h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--col-dark-blue);
+            margin: 0 0 15px 0;
+        }
+
+        .modal-content p {
+            font-size: 1.2rem;
+            margin: 0 0 30px 0;
+        }
+        
+        #score-percentage {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--col-dark-blue);
+            display: block;
+            margin: 15px 0;
+        }
+
+        #restart-btn {
+            background: var(--col-dark-blue);
+            color: white; /* Added for consistency */
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="quiz-container">
+        <header class="quiz-header">
+            <h1>The Passive Voice: B1-B2 Mastery Quiz</h1>
+            <div id="quiz-progress" class="quiz-progress">Question 1 of 20</div>
+        </header>
+
+        <div class="quiz-body">
+            <section id="question-card">
+                <div id="question-category">Part 1: Knowledge & Facts</div>
+                <p id="question-text">Loading question...</p>
+                <div id="answer-options">
+                    <!-- Answer buttons will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <section id="feedback-area" style="display: none;">
+                <h3 id="feedback-title"></h3>
+                <p id="feedback-rationale"></p>
+            </section>
+        </div>
+
+        <footer class="quiz-footer">
+            <button id="check-btn" class="nav-btn" disabled>Check Answer</button>
+            <button id="next-btn" class="nav-btn" style="display: none;">Next Question</button>
+        </footer>
+    </main>
+
+    <!-- Score Modal -->
+    <div id="score-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>Quiz Complete</h2>
+            <p>Your score:</p>
+            <strong id="score-text">0 / 20</strong>
+            <span id="score-percentage">0%</span>
+            <p id="score-feedback"></p>
+            <button id="restart-btn" class="nav-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Data from the JSON file, directly embedded in the script
+        const quizData = [
+            {
+                "question": "What is the fundamental structure of ALL passive voice verb forms?",
+                "hint": "Think about the two essential parts that make up a passive verb, like in 'it was written'.",
+                "answerOptions": [
+                    {"text": "A form of 'to be' + Past Participle (V3)", "isCorrect": true, "rationale": "This is the correct, universal formula for forming the passive voice in any tense. The 'to be' verb changes to show the tense (e.g., is, was, will be, has been)."},
+                    {"text": "A form of 'to have' + Past Participle (V3)", "isCorrect": false, "rationale": "This structure is used to form the perfect tenses (e.g., 'has finished') in the *active* voice."},
+                    {"text": "The Past Simple verb + 'by'", "isCorrect": false, "rationale": "While the agent is often introduced with 'by', this is not the verb structure itself. The verb 'was built' is passive; 'built' alone is active."},
+                    {"text": "A modal verb (can/must/should) + infinitive", "isCorrect": false, "rationale": "This is the structure for modal verbs in the *active* voice (e.g., 'you must go'). The passive form would be 'must *be* gone'."}
+                ]
+            },
+            {
+                "question": "In which of the following situations is the passive voice *most* commonly and appropriately used?",
+                "hint": "Consider which type of writing values objectivity and focuses on the process or result, rather than the person.",
+                "answerOptions": [
+                    {"text": "To tell an exciting, fast-paced story.", "isCorrect": false, "rationale": "Stories are usually told in the active voice to make them more dynamic and engaging by focusing on who is doing what."},
+                    {"text": "To give direct commands or instructions.", "isCorrect": false, "rationale": "Commands are given in the imperative mood (e.g., 'Open your book'), which is a form of the active voice."},
+                    {"text": "In a scientific report, when the 'doer' is unknown or unimportant.", "isCorrect": true, "rationale": "This is a primary function of the passive voice: to create an objective, impersonal tone by focusing on the action, not the person doing it."},
+                    {"text": "To clearly identify who is responsible for an action.", "isCorrect": false, "rationale": "The active voice (e.g., 'John broke the window') is much clearer for identifying who is responsible. The passive is often used to *avoid* identifying responsibility."}
+                ]
+            },
+            {
+                "question": "If you want to include the 'doer' (the agent) in a passive sentence, which preposition is used?",
+                "hint": "Example: 'Hamlet was written ___ Shakespeare.'",
+                "answerOptions": [
+                    {"text": "with", "isCorrect": false, "rationale": "The preposition 'with' is used to identify the instrument or tool used for the action (e.g., 'was written *with* a pen')."},
+                    {"text": "for", "isCorrect": false, "rationale": "'For' typically indicates purpose or the recipient of a benefit, not the agent of a passive verb."},
+                    {"text": "by", "isCorrect": true, "rationale": "This is the correct preposition to introduce the agent, or the person/thing performing the action in a passive sentence."},
+                    {"text": "from", "isCorrect": false, "rationale": "'From' indicates an origin or source, not the person or thing actively performing the verb's action."}
+                ]
+            },
+            {
+                "question": "How would you change the active sentence 'The company builds new cars in Germany' into the passive voice?",
+                "hint": "Identify the subject, verb, and object first. The object ('new cars') must become the new subject.",
+                "answerOptions": [
+                    {"text": "New cars are built in Germany by the company.", "isCorrect": true, "rationale": "This is correct. The object 'new cars' becomes the subject, and the Present Simple active 'builds' becomes the Present Simple passive 'are built'."},
+                    {"text": "New cars were built in Germany by the company.", "isCorrect": false, "rationale": "This is incorrect as it changes the tense. The original sentence is in the Present Simple ('builds'), not the Past Simple ('built')."},
+                    {"text": "The company is building new cars in Germany.", "isCorrect": false, "rationale": "This sentence is still in the active voice; it has only been changed to the Present Continuous tense."},
+                    {"text": "New cars build the company in Germany.", "isCorrect": false, "rationale": "This incorrectly makes 'new cars' the agent. The object of the active sentence must become the subject of the passive one."}
+                ]
+            },
+            {
+                "question": "How would you change the active sentence 'You must finish the report by 5 PM' into the passive voice?",
+                "hint": "The passive form of a modal verb like 'must' or 'can' is 'modal + be + past participle'.",
+                "answerOptions": [
+                    {"text": "The report must be finished by 5 PM.", "isCorrect": true, "rationale": "This is the correct structure for a passive modal. The formula is 'modal + be + past participle' (must be finished)."},
+                    {"text": "The report must finished by 5 PM.", "isCorrect": false, "rationale": "This is missing the crucial 'be' verb that is required for all passive constructions."},
+                    {"text": "The report must have been finished by 5 PM.", "isCorrect": false, "rationale": "This changes the meaning. 'Must have been' is a modal perfect passive, used for speculating about the past, not for stating a present obligation."},
+                    {"text": "You must be finished with the report by 5 PM.", "isCorrect": false, "rationale": "This sentence is still active. It describes the state of 'you', rather than what happens to 'the report'."}
+                ]
+            },
+            {
+                "question": "True or False: All active sentences can be changed into the passive voice.",
+                "hint": "Consider verbs that don't have an object, such as 'He arrived.' Can this be made passive?",
+                "answerOptions": [
+                    {"text": "True", "isCorrect": false, "rationale": "This is false. Sentences with intransitive verbs (verbs that do not take a direct object, like 'arrive', 'sleep', or 'die') cannot be made passive."},
+                    {"text": "False", "isCorrect": true, "rationale": "This is correct. Only sentences with transitive verbs (verbs that take a direct object) can be made passive, because the object is needed to become the new subject."}
+                ]
+            },
+            {
+                "question": "True or False: The Present Perfect Continuous tense (e.g., 'has been doing') is very common in the passive voice.",
+                "hint": "Try to form the passive of 'The team has been building the wall.' Is the result natural?",
+                "answerOptions": [
+                    {"text": "True", "isCorrect": false, "rationale": "This is false. The passive form ('has been being done') is grammatically possible but extremely awkward and almost never used. Other forms are preferred."},
+                    {"text": "False", "isCorrect": true, "rationale": "This is correct. The passive form of the Present Perfect Continuous ('has been being built') is considered very clumsy and is almost always avoided."}
+                ]
+            },
+            {
+                "question": "True or False: In the sentence 'The lock was broken with a hammer,' the phrase 'with a hammer' identifies the agent.",
+                "hint": "What is the difference between the 'doer' of an action and the 'tool' used to do it?",
+                "answerOptions": [
+                    {"text": "True", "isCorrect": false, "rationale": "This is false. The agent is the 'doer' (introduced by 'by'). 'With a hammer' identifies the instrument or tool used to perform the action."},
+                    {"text": "False", "isCorrect": true, "rationale": "This is correct. 'With' introduces the instrument or tool. The agent (e.g., 'by the thief') is the one performing the action."}
+                ]
+            },
+            {
+                "question": "True or False: The passive voice is often used in scientific and academic writing to create an objective and impersonal tone.",
+                "hint": "Does a lab report usually say 'I mixed the chemicals' or 'The chemicals were mixed'?",
+                "answerOptions": [
+                    {"text": "True", "isCorrect": true, "rationale": "This is correct. By removing the 'doer' (e.g., 'I' or 'we'), the focus shifts to the experiment or process itself, which is a key feature of formal scientific style."},
+                    {"text": "False", "isCorrect": false, "rationale": "This is incorrect. The active voice ('I observed...') is often seen as more subjective, while the passive ('It was observed...') is a hallmark of objective, formal writing."}
+                ]
+            },
+            {
+                "question": "True or False: The sentence 'My car is being repaired today' is in the Present Continuous Passive.",
+                "hint": "Break down the verb: 'is' (present) + 'being' (continuous) + 'repaired' (passive).",
+                "answerOptions": [
+                    {"text": "True", "isCorrect": true, "rationale": "This is correct. The structure 'is being' (Present Continuous of 'to be') + 'repaired' (Past Participle) perfectly matches the formula for the Present Continuous Passive."},
+                    {"text": "False", "isCorrect": false, "rationale": "This is incorrect. The structure 'is being + V3' is the exact form of the Present Continuous Passive, used to describe an action happening now."}
+                ]
+            },
+            {
+                "question": "Match the sentence to the grammatical concept it *best* illustrates:\n\n'He was given a medal for his bravery.'",
+                "hint": "What would the active version of this sentence be? How many objects does it have?",
+                "answerOptions": [
+                    {"text": "Passive Gerund", "isCorrect": false, "rationale": "A passive gerund would be a verb form like 'being given'. This sentence uses a finite verb 'was given'."},
+                    {"text": "Passive with two objects", "isCorrect": true, "rationale": "This is correct. The active sentence 'They gave him a medal' has two objects ('him' and 'a medal'). This passive sentence is formed by making the indirect object ('him') the new subject."},
+                    {"text": "Impersonal Passive", "isCorrect": false, "rationale": "An impersonal passive typically starts with 'It' (e.g., 'It was said...'). This sentence has a personal subject, 'He'."},
+                    {"text": "Passive Infinitive", "isCorrect": false, "rationale": "A passive infinitive would be 'to be given'. This sentence uses a finite verb 'was given'."}
+                ]
+            },
+            {
+                "question": "Match the sentence to the grammatical concept it *best* illustrates:\n\n'She doesn't like being told what to do.'",
+                "hint": "Verbs like 'like', 'hate', and 'avoid' are often followed by a gerund (-ing form).",
+                "answerOptions": [
+                    {"text": "Passive Infinitive", "isCorrect": false, "rationale": "The passive infinitive would be 'to be told'. This sentence uses the '-ing' form after the verb 'like'."},
+                    {"text": "Passive with two objects", "isCorrect": false, "rationale": "While 'tell' can take two objects, the key structure here is the '-ing' form 'being told' following the verb 'like'."},
+                    {"text": "Passive Gerund", "isCorrect": true, "rationale": "This is correct. 'Being told' is the passive gerund, used here as the object of the verb 'like'."},
+                    {"text": "Impersonal Passive", "isCorrect": false, "rationale": "An impersonal passive typically starts with 'It' or uses a reporting structure. This sentence has a personal subject 'She'."}
+                ]
+            },
+            {
+                "question": "Match the sentence to the grammatical concept it *best* illustrates:\n\n'It is believed that the policy will be changed.'",
+                "hint": "This special structure is used to report what 'people' in general think or say.",
+                "answerOptions": [
+                    {"text": "Passive Gerund", "isCorrect": false, "rationale": "A passive gerund is an '-ing' form (e.g., 'being believed'), not the structure 'It is believed...'."},
+                    {"text": "Passive with 'by' and 'with'", "isCorrect": false, "rationale": "This sentence does not contain 'by' or 'with'. Its key feature is the reporting structure 'It is believed...'."},
+                    {"text": "Passive with two objects", "isCorrect": false, "rationale": "This structure is not related to a verb with two objects. It is a special structure used for reporting general opinions or thoughts."},
+                    {"text": "Impersonal Passive", "isCorrect": true, "rationale": "This is correct. This 'It is + passive verb + that' structure is a common way to report thoughts, beliefs, or sayings in an impersonal way."}
+                ]
+            },
+            {
+                "question": "Match the sentence to the grammatical concept it *best* illustrates:\n\n'The suspect wants to be represented by a lawyer.'",
+                "hint": "This structure often follows verbs like 'want', 'expect', 'need', or 'hope'.",
+                "answerOptions": [
+                    {"text": "Passive Infinitive", "isCorrect": true, "rationale": "This is correct. 'to be represented' is the passive form of the infinitive 'to represent'. It follows the main verb 'wants'."},
+                    {"text": "Passive Gerund", "isCorrect": false, "rationale": "The passive gerund would be 'being represented'. This sentence uses the 'to' form."},
+                    {"text": "Impersonal Passive", "isCorrect": false, "rationale": "This sentence has a specific, personal subject ('The suspect'), so it is not an impersonal structure."},
+                    {"text": "Past Perfect Passive", "isCorrect": false, "rationale": "The Past Perfect Passive would be 'had been represented'. This sentence is about a future desire, not a completed past action."}
+                ]
+            },
+            {
+                "question": "Match the sentence to the *primary reason* for using the passive:\n\n'This cathedral was built in the 14th century.'",
+                "hint": "Do we know *who* built the cathedral from this sentence? Does it matter?",
+                "answerOptions": [
+                    {"text": "To describe a continuous process.", "isCorrect": false, "rationale": "This describes a single, completed action in the past, not a continuous process (which might use 'is being built')."},
+                    {"text": "To make the agent ('by someone') seem more important.", "isCorrect": false, "rationale": "The passive voice is used here precisely because the agent is *not* important or is unknown. The focus is on the cathedral."},
+                    {"text": "The agent is unknown, obvious, or unimportant.", "isCorrect": true, "rationale": "This is correct. The people who built the cathedral are unknown or, for the purpose of the sentence, unimportant. The focus is on the object ('This cathedral') and the time."},
+                    {"text": "To make the sentence more informal and personal.", "isCorrect": false, "rationale": "The passive voice generally makes a sentence sound *more* formal and impersonal, not less."}
+                ]
+            },
+            {
+                "question": "Which sentence is *most appropriate* for a formal scientific report describing an experiment?",
+                "hint": "A formal report should be objective and impersonal, focusing on the experiment itself, not the experimenter.",
+                "answerOptions": [
+                    {"text": "We mixed the two chemicals to see what would happen.", "isCorrect": false, "rationale": "This is active voice. Using 'We' and 'to see what would happen' is too informal and subjective for a scientific report."},
+                    {"text": "The chemicals were mixed by us to observe the reaction.", "isCorrect": false, "rationale": "While this is passive, including 'by us' is unnecessary and weakens the objective tone. The active 'to observe' is better than the informal 'to see'."},
+                    {"text": "The two chemicals were mixed and a reaction was observed.", "isCorrect": true, "rationale": "This is the best option. It uses the passive voice ('were mixed', 'was observed') and completely removes the personal, subjective 'we', creating a formal and objective tone."},
+                    {"text": "The chemicals got mixed and we saw a reaction.", "isCorrect": false, "rationale": "This is very informal. 'Got mixed' is an informal passive, and 'we saw' is active and subjective."}
+                ]
+            },
+            {
+                "question": "Which sentence contains a grammatical error in its passive construction?",
+                "hint": "Remember that only verbs that can take a direct object (transitive verbs) can be made passive.",
+                "answerOptions": [
+                    {"text": "The package should have been delivered this morning.", "isCorrect": false, "rationale": "This modal perfect passive ('should have been delivered') is grammatically correct and used to talk about a past expectation that didn't happen."},
+                    {"text": "The problem is being looked into by the committee.", "isCorrect": false, "rationale": "This is a correct passive form of a phrasal verb ('look into'). The entire phrasal verb is kept together."},
+                    {"text": "A lot of money was disappeared from the safe.", "isCorrect": true, "rationale": "This is the error. 'Disappear' is an intransitive verb; it has no direct object. Things 'disappear', but they cannot 'be disappeared'."},
+                    {"text": "He was thought to be the best candidate for the job.", "isCorrect": false, "rationale": "This is a correct and advanced passive structure (a personal passive) used for reporting, as an alternative to 'It was thought that...'."}
+                ]
+            },
+            {
+                "question": "The active sentence is: 'They are reporting that the CEO has resigned.'\n\nWhat are the two correct passive forms of this sentence?",
+                "hint": "This type of sentence (with a 'that' clause) can be made passive in two ways: one starting with 'It...' and one starting with the subject of the clause ('The CEO...').",
+                "answerOptions": [
+                    {"text": "It is reported that the CEO has resigned. / The CEO is reported to have resigned.", "isCorrect": true, "rationale": "This is correct. 'It is reported...' is the impersonal passive. 'The CEO is reported...' is the personal passive, and 'to have resigned' correctly reflects the past-in-present nature of the perfect tense."},
+                    {"text": "It has been reported that the CEO resigned. / The CEO was reported to resign.", "isCorrect": false, "rationale": "This is incorrect. The reporting verb is Present Continuous ('are reporting'), so the passive should be Present Simple ('is reported'), not Present Perfect ('has been') or Past ('was')."},
+                    {"text": "It is being reported that the CEO has resigned. / The CEO is being reported to have resigned.", "isCorrect": false, "rationale": "This is also a possible transformation, but 'is reported' (Option A) is the most standard, neutral passive transformation for the active 'report'. 'Is being reported' specifically implies the news is breaking *right now*."},
+                    {"text": "The CEO is reported to resign. / It is reporting that the CEO has resigned.", "isCorrect": false, "rationale": "This is incorrect. 'is reported to resign' incorrectly uses a simple infinitive, losing the perfect aspect. 'It is reporting' is not a valid passive structure."}
+                ]
+            },
+            {
+                "question": "What is the subtle difference in emphasis between these two correct sentences?\n\n1. 'He was given a watch.'\n2. 'A watch was given to him.'",
+                "hint": "Whatever comes first in a sentence (the subject) naturally gets the most focus from the listener or reader.",
+                "answerOptions": [
+                    {"text": "There is no difference; they are identical in meaning and emphasis.", "isCorrect": false, "rationale": "While the core meaning is the same, the emphasis is different. The subject of a sentence always receives the primary focus."},
+                    {"text": "Sentence 1 emphasizes the watch; Sentence 2 emphasizes the recipient.", "isCorrect": false, "rationale": "This is the opposite of the correct answer. The subject of the sentence ('He' in 1, 'A watch' in 2) is the part that is emphasized."},
+                    {"text": "Sentence 1 is formal, while Sentence 2 is informal.", "isCorrect": false, "rationale": "Both are grammatically correct and can be used in formal contexts. The choice is about emphasis, not formality."},
+                    {"text": "Sentence 1 emphasizes the recipient ('He'); Sentence 2 emphasizes the object ('A watch').", "isCorrect": true, "rationale": "This is correct. In English, the subject of the sentence (the first part) is the topic and carries the main emphasis."}
+                ]
+            },
+            {
+                "question": "Which of these newspaper headlines uses a passive structure *most* effectively for impact and brevity?",
+                "hint": "Headlines need to be short and powerful. They often omit small words like 'is' or 'are'.",
+                "answerOptions": [
+                    {"text": "A NEW MAYOR HAS BEEN ELECTED BY THE PEOPLE", "isCorrect": false, "rationale": "This is passive, but it's wordy. 'By the people' is unnecessary (it's obvious) and 'has been elected' is long for a headline."},
+                    {"text": "NEW MAYOR ELECTED", "isCorrect": true, "rationale": "This is a classic example of 'headline grammar'. It is a reduced passive (the 'is' or 'was' is omitted for brevity). It's short, impactful, and focuses on the result."},
+                    {"text": "THE PEOPLE ELECT A NEW MAYOR", "isCorrect": false, "rationale": "This is active voice. It focuses on 'The People' rather than the result or the 'New Mayor', which is the main news."},
+                    {"text": "ELECTION OF NEW MAYOR WAS COMPLETED", "isCorrect": false, "rationale": "This is passive, but it's weak and wordy. It focuses on the 'election' as a process rather than the newsworthy result ('New Mayor')."}
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answerChecked = false;
+
+        // DOM Elements
+        const progressText = document.getElementById('quiz-progress');
+        const categoryText = document.getElementById('question-category');
+        const questionText = document.getElementById('question-text');
+        const answerOptionsContainer = document.getElementById('answer-options');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackRationale = document.getElementById('feedback-rationale');
+        const checkBtn = document.getElementById('check-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreModal = document.getElementById('score-modal');
+        const scoreText = document.getElementById('score-text');
+        const scorePercentage = document.getElementById('score-percentage');
+        const scoreFeedback = document.getElementById('score-feedback');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Helper function to get question category
+        function getCategory(index) {
+            if (index < 5) return 'Part 1: Knowledge & Facts (Q 1-5)';
+            if (index < 10) return 'Part 2: True / False (Q 6-10)';
+            if (index < 15) return 'Part 3: Matching Concepts (Q 11-15)';
+            return 'Part 4: Advanced Analysis (Q 16-20)';
+        }
+
+        // Load question and answers
+        function loadQuestion() {
+            answerChecked = false;
+            selectedAnswer = null;
+            const question = quizData[currentQuestionIndex];
+
+            progressText.textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            categoryText.textContent = getCategory(currentQuestionIndex);
+            questionText.innerText = question.question; // Use innerText to render \n newlines
+            
+            answerOptionsContainer.innerHTML = ''; // Clear old options
+            
+            question.answerOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = option.text;
+                button.dataset.correct = option.isCorrect;
+                button.dataset.rationale = option.rationale;
+                button.addEventListener('click', handleAnswerClick);
+                answerOptionsContainer.appendChild(button);
+            });
+
+            feedbackArea.style.display = 'none';
+            checkBtn.style.display = 'inline-block';
+            nextBtn.style.display = 'none';
+            checkBtn.disabled = true;
+        }
+
+        // Handle answer selection
+        function handleAnswerClick(event) {
+            if (answerChecked) return; // Don't allow changing answer after checking
+
+            // Remove 'selected' from previously selected button
+            const currentlySelected = answerOptionsContainer.querySelector('.selected');
+            if (currentlySelected) {
+                currentlySelected.classList.remove('selected');
+            }
+
+            // Add 'selected' to the clicked button
+            selectedAnswer = event.currentTarget;
+            selectedAnswer.classList.add('selected');
+            checkBtn.disabled = false;
+        }
+
+        // Check the selected answer
+        function checkAnswer() {
+            if (!selectedAnswer) return;
+            
+            answerChecked = true;
+            checkBtn.style.display = 'none';
+            nextBtn.style.display = 'inline-block';
+            checkBtn.disabled = true;
+
+            // Disable all answer buttons
+            const buttons = answerOptionsContainer.querySelectorAll('.answer-btn');
+            buttons.forEach(button => button.disabled = true);
+
+            const isCorrect = selectedAnswer.dataset.correct === 'true';
+            const rationale = selectedAnswer.dataset.rationale;
+
+            if (isCorrect) {
+                score++;
+                selectedAnswer.classList.add('correct');
+                feedbackTitle.textContent = 'Correct';
+                feedbackArea.className = 'correct';
+            } else {
+                selectedAnswer.classList.add('incorrect');
+                feedbackTitle.textContent = 'Incorrect';
+                feedbackArea.className = 'incorrect';
+                
+                // Highlight the correct answer
+                const correctButton = Array.from(buttons).find(btn => btn.dataset.correct === 'true');
+                if (correctButton) {
+                    correctButton.classList.add('correct');
+                }
+            }
+            
+            feedbackRationale.textContent = rationale;
+            feedbackArea.style.display = 'block';
+        }
+
+        // Move to the next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showScore();
+            }
+        }
+
+        // Show the final score
+        function showScore() {
+            const percentage = Math.round((score / quizData.length) * 100);
+            scoreText.textContent = `${score} / ${quizData.length}`;
+            scorePercentage.textContent = `${percentage}%`;
+            
+            let feedback = '';
+            if (percentage >= 90) {
+                feedback = 'Excellent! You have a mastery of the passive voice.';
+            } else if (percentage >= 75) {
+                feedback = 'Great job! You have a very strong understanding.';
+            } else if (percentage >= 50) {
+                feedback = 'Good effort. Review the rationales to improve your understanding.';
+            } else {
+                feedback = 'Keep practicing. Review the slides and rationales carefully.';
+            }
+            scoreFeedback.textContent = feedback;
+            
+            scoreModal.style.display = 'flex';
+        }
+
+        // Restart the quiz
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreModal.style.display = 'none';
+            loadQuestion();
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', loadQuestion);
+        checkBtn.addEventListener('click', checkAnswer);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
+
+    </script>
+</body>
+</html>
